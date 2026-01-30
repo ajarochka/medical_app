@@ -1,0 +1,276 @@
+"""Условие: Напишите функцию, которая находит наибольшее четное число в списке.
+Верните  -1 если ничего не найдено. Использовать встроенные функции max() и sorted() - запрещено
+Пример:  largest_even([3, 7, 2, 1, 7, 9, 10, 13]) ➞ 10
+Список для задачи: [0, 19, 18973623].
+"""
+
+largest_even = [0, 19, 18973623, 42, 1, 5, 8]
+largest = 0
+for each in largest_even:
+    if each % 2 == 0 and each > largest:
+        largest = each
+        print(largest)
+if largest is None:
+    print('-1')
+
+# their solutions:
+def largest_even(lst):
+    res = -1
+    for x in lst:
+        if not x % 2 and x > res:
+            res = x
+    return res
+def largest_even(r, n=-1):
+    if not r: return n
+    n = [n, r[0]][not r[0] & 1 and r[0] > n]
+    return largest_even(r[1:], n)
+def largest_even(lst):
+    max=0
+    for i in lst:
+        if i%2==0 and i>max:
+            max=i
+    if max==0:
+        return -1
+    return max
+
+"""
+Условие:
+Дан список чисел. Нужно написать функцию, которая вернет True, если в списке больше нечетных чисел, и False — если наоборот.
+"""
+def oddeven(lst):
+    odd = 0
+    even = 0
+    for each in lst:
+        if each % 2 != 0:
+            odd += 1
+        else:
+            even += 1
+    if odd > even:
+        return True
+    else:
+        return False
+print(oddeven([1, 2, 3, 4, 5, 6, 7, 8, 9]))
+print(oddeven([1]))
+print(oddeven([13452394823795273847528572346]))
+
+"""Напишите функцию, которая будет принимать список из двух чисел и определять,
+равны ли суммы цифр в этих двух числах.
+"""
+def is_equal(lst):
+    return sum(map(int, str(lst[0]))) == sum(map(int, str(lst[1])))
+print(is_equal([105, 42]))
+print(is_equal([21, 35]))
+print(is_equal([0, 0]))
+
+"""Напишите функцию, которая находила бы сумму элементов от 1 до N (включительно).
+Функция должна быть рекурсивной.
+"""
+def sum_numbers(n):
+    sum = 0
+    for i in range(n + 1):
+        sum += i
+    return sum
+print(sum_numbers(5))
+print(sum_numbers(1))
+print(sum_numbers(12))
+
+# their solution:
+def sum_numbers(n):
+     if n == 1:
+         return 1
+     return n + sum_numbers(n-1)
+
+def sum_numbers(n):
+    return n + sum_numbers(n-1) if n else 0
+
+"""Repdigit это положительное число, для записи которого используются одинаковые цифры.
+Создайте функцию, которая будет принимать число и определять, repdigit это или нет.
+Функция должна возвращать True или False. При введении нуля должно возвращаться True
+(хотя нуль и не является положительным числом).
+"""
+def is_repdigit(num):
+    num = str(num)
+    return num.count(num[0]) == len(num)
+print(is_repdigit(66))
+print(is_repdigit(0))
+print(is_repdigit(-11))
+def is_repdigit(num):
+    return len(set(str(num))) == 1
+
+"""Написать функцию, возвращающую количество списков внутри списка.
+"""
+def num_of_sublists(lst):
+    count = 0
+    for each in lst:
+        if type(each) == list:
+            count += 1
+    return count
+print(num_of_sublists([[1, 2, 3]]))
+print(num_of_sublists([[1, 2, 3], [1, 2, 3], [1, 2, 3]]))
+print(num_of_sublists([[1, 2, 3], [1, 2, 3], [1, 2, 3], [1, 2, 3]]))
+print(num_of_sublists([1, 2, 3]))
+
+# their solution:
+def num_of_sublists(lst):
+    return str(lst).count('[') - 1
+
+"""Задание: Создайте функцию, которая принимает одну строку и возвращает другую,
+в которой каждая буква исходной строки повторяется дважды.
+"""
+def double_char(str):
+    lst = []
+    for char in str:
+        double = char * 2
+        lst.append(double)
+    new_str = ''.join(lst)
+    return new_str
+print(double_char("String"))
+print(double_char("Hello World!"))
+print(double_char("1234!_ "))
+
+# their solution:
+def double_char(txt):
+    return ''.join([c * 2 for c in txt])
+
+"""Напишите функцию, которая принимает список и заменяет первый элемент списка последним.
+Если список пустой или состоит из одного элемента, он должен остаться неизменным.
+"""
+def change(lst):
+    temp_lst = []
+    if lst != None or len(lst) != 1:
+        first = temp_lst.append(lst[0])
+        last = temp_lst.append(lst[-1])
+        lst[0] = temp_lst[-1]
+        lst[-1] = temp_lst[0]
+    return lst
+print(change([1, 2, 3, 4]))
+
+"""Напишите функцию, которая принимает список и делает первый элемент списка последним.
+Если список пустой или состоит из одного элемента, он должен остаться неизменным.
+"""
+def replace_first(items):
+    if items:
+        element = items[0]
+        items = items[1:]
+        items.append(element)
+    return items
+print(replace_first([1, 2, 3, 4, 4, 8, 1, 5]))
+
+"""Создайте атрибуты fullname и email в классе Employee.
+При заданных имени и фамилии человека:
+- сформируйте fullname, просто соединяя имя с фимилией через пробел,
+- сформируйте email, соединяя имя и фамилию через точку и добавляя @company.com в конце.
+Весь email должен быть  в нижнем регистре.
+"""
+class Employee:
+    def __init__(self, firstname, lastname):
+        self.firstname = firstname
+        self.lastname = lastname
+        self.fullname = firstname+' '+lastname
+        self.email = (firstname+'.'+lastname+'@'+'company.com').lower()
+emp_1 = Employee("John", "Smith")
+emp_2 = Employee("Mary",  "Sue")
+emp_3 = Employee("Antony", "Walker")
+emp_4 = Employee('Ajara', 'Beishembaeva')
+print(emp_1.fullname)
+print(emp_2.email)
+print(emp_3.firstname)
+print(emp_4.fullname)
+
+
+"""Напишите функцию для проверки, является ли строка палиндромом.
+Палиндром — это слово или фраза, которые одинаково читаются слева направо и справа налево.
+Примеры палиндромов — число 101, слово «топот», фраза «А роза упала на лапу Азора».
+"""
+def is_palindrome(string):
+    return string == ''.join(reversed(string))
+print(is_palindrome('abba'))
+print(is_palindrome('111 000 4 000111'))
+
+
+"""
+Вам нужно создать две функции, заменяющие str() и int().
+Функция int_to_str() должна конвертировать целые числа в строки, а функция str_to_int() —
+строки в целые числа.
+"""
+def int_to_str(number):
+    converted = '%s' % number
+    return converted
+def str_to_int(string):
+    otherwise = int(string)
+    return otherwise
+print(int_to_str(4))
+print(str_to_int("4"))
+print(int_to_str(29348))
+
+#their solution
+
+
+
+"""
+Напишите программу, которая принимает имя файла и выводит его расширение.
+Если расширение у файла определить невозможно, выбросите исключение.
+"""
+filename = input('Enter the file name: ')
+try:
+    pieces = filename.split('.')
+    print(f'the extension is {pieces[1]}')
+except IndexError:
+    print("no extension found")
+
+# But my solution is not complete.
+# Their solution:
+
+def get_extension(filename):
+    filename_parts = filename.split('.')
+    if len(filename_parts) < 2:  # filename has no dots
+        raise ValueError('the file has no extension')
+    first, *middle, last = filename_parts
+    if not last or not first and not middle:
+        # example filenames: .filename, filename., file.name.
+        raise ValueError('the file has no extension')
+    return filename_parts[-1]
+print(get_extension('abc.py'))
+print(get_extension('abc'))  # raises ValueError
+print(get_extension('.abc'))   # raises ValueError
+print(get_extension('.abc.def.'))   # raises ValueError
+
+"""Word Count
+input text file
+output count each word
+"""
+filename = 'romeo.txt'
+with open(filename) as f:
+    counts = {}
+    for line in f:
+        words = line.split(" ")
+        print(words)
+        counts[words] = counts.get(words, 0) + 1
+    print(counts)
+
+Telegram example:
+class Y:
+    def __init__(self, one = 'aaa', two = 'DDD'):
+        self.one = one
+        self.two = two
+y = Y('bbb')
+print(y.one)
+print(y.two)
+
+#create a reminder
+import time
+#reminder = user.ask("What shall I remind you about?")
+print("What shall I remind you about?")
+text = str(input())
+print("In how many minutes?")
+local_time = float(input())
+local_time = local_time * 60
+time.sleep(local_time)
+print(text)
+
+email = input('what is your email address?: ').strip()
+user_name = email[:email.index('@')].capitalize()
+domain_name = email[email.index('@')+1:]
+res = f'Your name is {user_name} and your domain name is {domain_name}'
+print(res)
+
